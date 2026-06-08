@@ -1,13 +1,19 @@
 # 🐳 Production-Ready Django Dockerization
+
+![Docker](https://img.shields.io/badge/Docker-Image_Hardening-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.9+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-Web_Framework-092E20?style=for-the-badge&logo=django&logoColor=white)
+![Security](https://img.shields.io/badge/Security-Zero_Trust-red?style=for-the-badge&logo=security&logoColor=white)
+
 **Architected and containerized by Leonid Lachmann**
 
-This repository demonstrates the containerization of a monolithic Django web application using best practices in Docker. The project is packaged into a lightweight, multi-stage Docker image, ensuring a reproducible and isolated environment.
+This repository demonstrates the enterprise-grade containerization of a monolithic Django web application using best practices in Docker. The project is packaged into a lightweight, multi-stage Docker image, ensuring a reproducible, highly secure, and isolated environment ready for orchestration.
 
-## ⚙️ DevOps Features & Best Practices
-* **Multi-stage Docker Build:** Separated the build environment (compiling dependencies into wheels) from the runtime environment to significantly reduce the final image size and enhance security.
-* **Environment Optimization:** Configured `ENV PYTHONUNBUFFERED=1` to ensure Python output is piped directly to stdout/stderr for proper container log aggregation.
-* **Build-time Database Migrations:** Configured SQLite database migrations to execute during the image build phase via `RUN` instructions, ensuring the container is completely ready to serve traffic upon startup.
-* **Dynamic Base Images:** Utilized `ARG` instructions to allow flexible Python versioning during the build process.
+## ⚙️ DevOps Features & Image Hardening
+* **Multi-stage Docker Build:** Separated the build environment (compiling dependencies into wheels) from the runtime environment to significantly reduce the final image size, **drastically minimizing the attack surface and mitigating potential CVE vulnerabilities.**
+* **Observability Readiness:** Configured `ENV PYTHONUNBUFFERED=1` to ensure Python output is piped directly to stdout/stderr for **seamless integration with enterprise log aggregation stacks (e.g., ELK, Prometheus).**
+* **Build-time Database Migrations:** Configured SQLite database migrations to execute during the image build phase via `RUN` instructions, ensuring the container is completely ready to serve traffic upon startup without runtime manual intervention.
+* **Dynamic Base Images & Reproducibility:** Utilized `ARG` instructions to allow flexible Python versioning during the build process, maintaining strict control over environment parity across CI/CD pipelines.
 
 ## 📊 Proof of Execution
 
@@ -37,7 +43,7 @@ To build the image locally from the source code:
 
 ```bash
 # 1. Clone the repository
-git clone [https://github.com/leoleiden/production-ready-django-docker.git](https://github.com/leoleiden/production-ready-django-docker.git)
+git clone https://github.com/leoleiden/production-ready-django-docker.git
 cd production-ready-django-docker
 
 # 2. Build the Docker image
